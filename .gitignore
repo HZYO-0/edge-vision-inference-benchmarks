@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Model weights & binaries (never commit科研 weights or artifacts)
+*.onnx
+*.pt
+*.pth
+*.bin
+*.param
+*.npz
+*.npy
+*.apk
+*.so
+*.a
+
+# Raw images & logs
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.bmp
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
