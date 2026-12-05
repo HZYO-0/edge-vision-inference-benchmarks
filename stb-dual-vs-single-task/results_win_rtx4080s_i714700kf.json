@@ -1,0 +1,232 @@
+{
+  "hardware": {
+    "cpu": "Intel(R) Core(TM) i7-14700KF",
+    "gpu": "NVIDIA GeForce RTX 4080 SUPER"
+  },
+  "software": {
+    "onnxruntime": "1.23.2",
+    "onnx": "1.19.0",
+    "numpy": "2.2.6"
+  },
+  "protocol": {
+    "warmup_per_mode": 5,
+    "tile_repeats": 20,
+    "whole_leaf_repeats": 5,
+    "cold_load_fresh_processes": 3,
+    "input_nchw": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "whole_leaf_hwc": [
+      988,
+      988,
+      3
+    ],
+    "cpu_intra_op_threads": 8,
+    "cpu_inter_op_threads": 1,
+    "graph_optimization": "ORT_ENABLE_ALL",
+    "cuda_cudnn_conv_algo_search": "HEURISTIC",
+    "cuda_tf32": false,
+    "cuda_cudnn_conv_use_max_workspace": false,
+    "cuda_arena_extend_strategy": "kSameAsRequested"
+  },
+  "models": {
+    "joint": {
+      "bytes": 121218299,
+      "parameter_elements_deployed": 30244546,
+      "initializer_count": 261,
+      "onnx_opset": 17
+    },
+    "seg": {
+      "bytes": 120493882,
+      "parameter_elements_deployed": 30072837,
+      "initializer_count": 236,
+      "onnx_opset": 17
+    },
+    "density": {
+      "bytes": 120586250,
+      "parameter_elements_deployed": 30093091,
+      "initializer_count": 243,
+      "onnx_opset": 17
+    },
+    "serial": {
+      "bytes": 241080132,
+      "parameter_elements_deployed": 60165928
+    }
+  },
+  "reference_max_abs_error": {
+    "seg": 0.0,
+    "density": 0.0
+  },
+  "benchmarks": {
+    "cuda": {
+      "joint": {
+        "tile": {
+          "n": 20,
+          "p50_ms": 27.674100000000003,
+          "p95_ms": 28.396880000000003,
+          "mean_ms": 27.756925,
+          "std_population_ms": 0.40158829275141966
+        },
+        "whole_leaf": {
+          "n": 5,
+          "p50_ms": 183.2491,
+          "p95_ms": 186.93238,
+          "mean_ms": 183.6044,
+          "std_population_ms": 2.7493512602066645
+        },
+        "cold_load": {
+          "n": 3,
+          "p50_ms": 290.2437,
+          "p95_ms": 292.58396999999997,
+          "mean_ms": 289.3616,
+          "std_population_ms": 3.2636416480163195
+        }
+      },
+      "serial": {
+        "tile": {
+          "n": 20,
+          "p50_ms": 49.3001,
+          "p95_ms": 51.2126,
+          "mean_ms": 49.420375,
+          "std_population_ms": 1.1060371476017423
+        },
+        "whole_leaf": {
+          "n": 5,
+          "p50_ms": 275.2138,
+          "p95_ms": 276.16056,
+          "mean_ms": 271.35586,
+          "std_population_ms": 5.441899116154211
+        },
+        "cold_load": {
+          "n": 3,
+          "p50_ms": 451.4703,
+          "p95_ms": 458.00385,
+          "mean_ms": 453.4316666666667,
+          "std_population_ms": 3.7881916445126684
+        },
+        "tile_stages": {
+          "seg": {
+            "n": 20,
+            "p50_ms": 24.1142,
+            "p95_ms": 25.215954999999997,
+            "mean_ms": 24.12018,
+            "std_population_ms": 0.8680782139876568
+          },
+          "density": {
+            "n": 20,
+            "p50_ms": 25.2018,
+            "p95_ms": 25.90761,
+            "mean_ms": 25.23918,
+            "std_population_ms": 0.4866327954423132
+          }
+        }
+      },
+      "comparisons": {
+        "tile": {
+          "speedup": 1.7814526940352169,
+          "reduction_pct": 43.866036782886844
+        },
+        "whole_leaf": {
+          "speedup": 1.5018562164834643,
+          "reduction_pct": 33.41572987982434
+        },
+        "cold_load": {
+          "speedup": 1.5554869924825243,
+          "reduction_pct": 35.711452115454776
+        }
+      },
+      "executed_nodes_by_provider": {
+        "joint": {
+          "CUDAExecutionProvider": 555
+        },
+        "seg": {
+          "CUDAExecutionProvider": 484
+        },
+        "density": {
+          "CUDAExecutionProvider": 518
+        }
+      }
+    },
+    "cpu": {
+      "joint": {
+        "tile": {
+          "n": 20,
+          "p50_ms": 524.6855499999999,
+          "p95_ms": 566.010175,
+          "mean_ms": 528.64417,
+          "std_population_ms": 17.402708297161684
+        },
+        "whole_leaf": {
+          "n": 5,
+          "p50_ms": 2163.6026,
+          "p95_ms": 2210.69122,
+          "mean_ms": 2145.06578,
+          "std_population_ms": 53.81263457082925
+        },
+        "cold_load": {
+          "n": 3,
+          "p50_ms": 258.1023,
+          "p95_ms": 326.31294,
+          "mean_ms": 281.3578,
+          "std_population_ms": 37.22851219616493
+        }
+      },
+      "serial": {
+        "tile": {
+          "n": 20,
+          "p50_ms": 885.3711000000001,
+          "p95_ms": 925.4703450000001,
+          "mean_ms": 884.141,
+          "std_population_ms": 24.335700184482057
+        },
+        "whole_leaf": {
+          "n": 5,
+          "p50_ms": 3666.3134,
+          "p95_ms": 3698.77212,
+          "mean_ms": 3659.35954,
+          "std_population_ms": 36.484070428207446
+        },
+        "cold_load": {
+          "n": 3,
+          "p50_ms": 453.3516,
+          "p95_ms": 477.52083,
+          "mean_ms": 459.46233333333333,
+          "std_population_ms": 15.07519743073223
+        },
+        "tile_stages": {
+          "seg": {
+            "n": 20,
+            "p50_ms": 443.786,
+            "p95_ms": 450.29062500000003,
+            "mean_ms": 438.6806,
+            "std_population_ms": 13.0587255388495
+          },
+          "density": {
+            "n": 20,
+            "p50_ms": 442.676,
+            "p95_ms": 458.611195,
+            "mean_ms": 441.814475,
+            "std_population_ms": 13.011389218714312
+          }
+        }
+      },
+      "comparisons": {
+        "tile": {
+          "speedup": 1.6874318341719154,
+          "reduction_pct": 40.73834689205466
+        },
+        "whole_leaf": {
+          "speedup": 1.694541040022784,
+          "reduction_pct": 40.9869707265069
+        },
+        "cold_load": {
+          "speedup": 1.7564802793311025,
+          "reduction_pct": 43.06796314383803
+        }
+      }
+    }
+  }
+}

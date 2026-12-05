@@ -13,6 +13,15 @@ venv/
 *.npz
 *.npy
 *.apk
+*.aab
+*.tflite
+*.safetensors
+*.ckpt
+*.engine
+*.jks
+*.keystore
+*.p12
+*.pfx
 *.so
 *.a
 
@@ -20,8 +29,14 @@ venv/
 *.jpg
 *.jpeg
 *.png
+!assets/yqm-android-comparison.png
+!assets/stb-runtime-comparison.png
+!assets/wht-gpu-comparison.png
 *.tif
+*.tiff
 *.bmp
+*.webp
+*.gif
 *.log
 
 # OS / IDE

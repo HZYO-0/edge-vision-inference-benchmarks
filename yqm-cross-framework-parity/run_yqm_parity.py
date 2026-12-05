@@ -873,7 +873,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--android", type=Path, default=ANDROID)
-    parser.add_argument("--distro", default="Ubuntu1f")
+    parser.add_argument("--distro", help="WSL distribution name (uses the host default if omitted)")
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu",
                         choices=["cpu", "cuda"])
     parser.add_argument("--threshold", type=float, default=0.30)
@@ -893,7 +893,10 @@ def main():
     torch.backends.cudnn.allow_tf32 = False
 
     library = args.root / "YQM Deep/ncnn-android-yolov8-main/yolov10-ncnn-main"
-    wsl = ["wsl.exe", "-d", args.distro, "--exec"]
+    wsl = ["wsl.exe"]
+    if args.distro:
+        wsl.extend(["-d", args.distro])
+    wsl.append("--exec")
     binary = OUTPUT / "yqm_ncnn_bridge"
     source = OUTPUT / "yqm_ncnn_bridge.cpp"
     source.write_text(NCNN_BRIDGE_CPP, encoding="utf-8")

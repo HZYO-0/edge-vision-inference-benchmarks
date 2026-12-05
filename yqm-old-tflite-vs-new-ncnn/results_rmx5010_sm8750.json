@@ -1,0 +1,754 @@
+{
+  "device": {
+    "manufacturer": "realme",
+    "model": "RMX5010",
+    "soc": "SM8750",
+    "abi": "arm64-v8a",
+    "android": "17"
+  },
+  "protocol": {
+    "warmups_per_group": 5,
+    "repeats_per_group": 30,
+    "annotations_available": false,
+    "predecoded_bitmap": "ARGB_8888",
+    "process_per_group": true,
+    "p95_method": "nearest rank"
+  },
+  "tflite_build": {
+    "declared_cpu_tflite": "2.8.0",
+    "verified_packaged_cpu_tflite": "2.13.0",
+    "packaged_cpu_so_matches_cached_aar_after_strip": true
+  },
+  "asset_sizes_bytes": {
+    "ssd_model": 22079808,
+    "yolov5_model": 14135360,
+    "ncnn_weights": 14472864,
+    "ncnn_param": 20279
+  },
+  "frames": [
+    {
+      "engine": "ssd",
+      "target_px": 300,
+      "threads": 4,
+      "thermal_levels": [
+        0
+      ],
+      "image": "image_1",
+      "image_wh": [
+        1024,
+        1024
+      ],
+      "single_load_ms": 27.392187,
+      "latency_ms": {
+        "pre_ms": {
+          "p50": 5.985885,
+          "p95": 6.07,
+          "mean": 5.992401066666667,
+          "std": 0.1071410640977371
+        },
+        "forward_ms": {
+          "p50": 29.397812000000002,
+          "p95": 29.590156,
+          "mean": 29.42616663333333,
+          "std": 0.08506050462221022
+        },
+        "post_ms": {
+          "p50": 0.0428385,
+          "p95": 0.048645,
+          "mean": 0.0434253,
+          "std": 0.0023950287184225927
+        },
+        "wall_ms": {
+          "p50": 35.416666,
+          "p95": 35.723906,
+          "mean": 35.461993,
+          "std": 0.13165428256742995
+        }
+      },
+      "detections_min_max": [
+        17,
+        17
+      ],
+      "live_memory_kib": {
+        "total_pss_kib": 177400,
+        "native_heap_pss_kib": 62520,
+        "dalvik_heap_pss_kib": 51469,
+        "vm_rss_kib": 305640,
+        "vm_hwm_kib": 305640
+      },
+      "raw_rows_p50": 29.0,
+      "candidates_p50": 17.0
+    },
+    {
+      "engine": "yolov5",
+      "target_px": 320,
+      "threads": 1,
+      "thermal_levels": [
+        0
+      ],
+      "image": "image_1",
+      "image_wh": [
+        1024,
+        1024
+      ],
+      "single_load_ms": 64.936875,
+      "latency_ms": {
+        "pre_ms": {
+          "p50": 6.3376825,
+          "p95": 11.015313,
+          "mean": 6.7633559666666665,
+          "std": 1.208987804688656
+        },
+        "forward_ms": {
+          "p50": 53.482656500000004,
+          "p95": 105.608593,
+          "mean": 58.40566663333333,
+          "std": 13.247504606196673
+        },
+        "post_ms": {
+          "p50": 1.8626304999999999,
+          "p95": 3.692188,
+          "mean": 2.0968438,
+          "std": 0.5571998801218649
+        },
+        "wall_ms": {
+          "p50": 61.6617975,
+          "p95": 120.378542,
+          "mean": 67.2658664,
+          "std": 14.912667044379482
+        }
+      },
+      "detections_min_max": [
+        40,
+        40
+      ],
+      "live_memory_kib": {
+        "total_pss_kib": 201421,
+        "native_heap_pss_kib": 109281,
+        "dalvik_heap_pss_kib": 36064,
+        "vm_rss_kib": 329488,
+        "vm_hwm_kib": 329488
+      },
+      "raw_rows_p50": 6300.0,
+      "candidates_p50": 573.0
+    },
+    {
+      "engine": "yolov5",
+      "target_px": 320,
+      "threads": 4,
+      "thermal_levels": [
+        0
+      ],
+      "image": "image_1",
+      "image_wh": [
+        1024,
+        1024
+      ],
+      "single_load_ms": 41.186094,
+      "latency_ms": {
+        "pre_ms": {
+          "p50": 6.3457035,
+          "p95": 7.972657,
+          "mean": 6.6912535,
+          "std": 0.9815044292464836
+        },
+        "forward_ms": {
+          "p50": 53.453437,
+          "p95": 72.309531,
+          "mean": 57.09773956666667,
+          "std": 10.127270425602713
+        },
+        "post_ms": {
+          "p50": 1.8553644999999999,
+          "p95": 3.581719,
+          "mean": 2.1165173666666663,
+          "std": 0.7286708145822058
+        },
+        "wall_ms": {
+          "p50": 61.6581775,
+          "p95": 83.133125,
+          "mean": 65.90551043333333,
+          "std": 11.7544329113437
+        }
+      },
+      "detections_min_max": [
+        40,
+        40
+      ],
+      "live_memory_kib": {
+        "total_pss_kib": 201515,
+        "native_heap_pss_kib": 109333,
+        "dalvik_heap_pss_kib": 36064,
+        "vm_rss_kib": 329572,
+        "vm_hwm_kib": 329572
+      },
+      "raw_rows_p50": 6300.0,
+      "candidates_p50": 573.0
+    },
+    {
+      "engine": "ncnn800",
+      "target_px": 800,
+      "threads": 4,
+      "thermal_levels": [
+        0
+      ],
+      "image": "image_1",
+      "image_wh": [
+        1024,
+        1024
+      ],
+      "single_load_ms": 54.210157,
+      "latency_ms": {
+        "pre_ms": {
+          "p50": 2.2484634999999997,
+          "p95": 6.155156,
+          "mean": 2.5762760333333334,
+          "std": 1.1571707309507093
+        },
+        "forward_ms": {
+          "p50": 102.51362,
+          "p95": 121.490781,
+          "mean": 107.9189548,
+          "std": 10.494301672302832
+        },
+        "post_ms": {
+          "p50": 0.0829945,
+          "p95": 0.102761,
+          "mean": 0.08370309999999999,
+          "std": 0.015840539779530767
+        },
+        "wall_ms": {
+          "p50": 105.451953,
+          "p95": 126.202031,
+          "mean": 110.87009896666667,
+          "std": 11.11147456311894
+        },
+        "jni_output_ms": {
+          "p50": 0.0915105,
+          "p95": 0.108646,
+          "mean": 0.09055383333333333,
+          "std": 0.01719265711963492
+        },
+        "unattributed_ms": {
+          "p50": 0.0139845,
+          "p95": 1.267969,
+          "mean": 0.2006112,
+          "std": 0.44974222995625796
+        }
+      },
+      "detections_min_max": [
+        32,
+        32
+      ],
+      "live_memory_kib": {
+        "total_pss_kib": 196593,
+        "native_heap_pss_kib": 151216,
+        "dalvik_heap_pss_kib": 1884,
+        "vm_rss_kib": 323784,
+        "vm_hwm_kib": 349156
+      }
+    },
+    {
+      "engine": "ssd",
+      "target_px": 300,
+      "threads": 4,
+      "thermal_levels": [
+        0
+      ],
+      "image": "image_2",
+      "image_wh": [
+        1024,
+        1024
+      ],
+      "single_load_ms": 19.627812,
+      "latency_ms": {
+        "pre_ms": {
+          "p50": 6.1485155,
+          "p95": 6.386406,
+          "mean": 6.175014,
+          "std": 0.0896443558390215
+        },
+        "forward_ms": {
+          "p50": 29.38888,
+          "p95": 29.604062,
+          "mean": 29.414564266666666,
+          "std": 0.07705786986769823
+        },
+        "post_ms": {
+          "p50": 0.1000785,
+          "p95": 0.116979,
+          "mean": 0.1026266,
+          "std": 0.006425894874484878
+        },
+        "wall_ms": {
+          "p50": 35.629271,
+          "p95": 35.978021,
+          "mean": 35.692204866666664,
+          "std": 0.13343507002845553
+        }
+      },
+      "detections_min_max": [
+        65,
+        65
+      ],
+      "live_memory_kib": {
+        "total_pss_kib": 171015,
+        "native_heap_pss_kib": 59723,
+        "dalvik_heap_pss_kib": 51968,
+        "vm_rss_kib": 291584,
+        "vm_hwm_kib": 291584
+      },
+      "raw_rows_p50": 66.0,
+      "candidates_p50": 65.0
+    },
+    {
+      "engine": "yolov5",
+      "target_px": 320,
+      "threads": 1,
+      "thermal_levels": [
+        0
+      ],
+      "image": "image_2",
+      "image_wh": [
+        1024,
+        1024
+      ],
+      "single_load_ms": 40.089583,
+      "latency_ms": {
+        "pre_ms": {
+          "p50": 6.3235935,
+          "p95": 11.187969,
+          "mean": 6.831680633333334,
+          "std": 1.2691498369354484
+        },
+        "forward_ms": {
+          "p50": 53.5412245,
+          "p95": 106.116875,
+          "mean": 58.9515799,
+          "std": 13.665739350777429
+        },
+        "post_ms": {
+          "p50": 3.174297,
+          "p95": 4.440104,
+          "mean": 3.4487116999999996,
+          "std": 0.7047185377714772
+        },
+        "wall_ms": {
+          "p50": 63.009427,
+          "p95": 122.705157,
+          "mean": 69.23197223333334,
+          "std": 15.538899480003158
+        }
+      },
+      "detections_min_max": [
+        67,
+        67
+      ],
+      "live_memory_kib": {
+        "total_pss_kib": 147658,
+        "native_heap_pss_kib": 93422,
+        "dalvik_heap_pss_kib": 2573,
+        "vm_rss_kib": 279448,
+        "vm_hwm_kib": 340732
+      },
+      "raw_rows_p50": 6300.0,
+      "candidates_p50": 928.0
+    },
+    {
+      "engine": "yolov5",
+      "target_px": 320,
+      "threads": 4,
+      "thermal_levels": [
+        0
+      ],
+      "image": "image_2",
+      "image_wh": [
+        1024,
+        1024
+      ],
+      "single_load_ms": 35.659062,
+      "latency_ms": {
+        "pre_ms": {
+          "p50": 6.3765625,
+          "p95": 8.434271,
+          "mean": 6.779717000000001,
+          "std": 1.006505863982918
+        },
+        "forward_ms": {
+          "p50": 53.527474,
+          "p95": 105.915781,
+          "mean": 58.816881966666664,
+          "std": 13.607609166580692
+        },
+        "post_ms": {
+          "p50": 3.1920830000000002,
+          "p95": 6.740469,
+          "mean": 3.5665103333333334,
+          "std": 0.9463444772695484
+        },
+        "wall_ms": {
+          "p50": 63.0986195,
+          "p95": 123.333334,
+          "mean": 69.1631093,
+          "std": 15.459511950965952
+        }
+      },
+      "detections_min_max": [
+        67,
+        67
+      ],
+      "live_memory_kib": {
+        "total_pss_kib": 146772,
+        "native_heap_pss_kib": 92137,
+        "dalvik_heap_pss_kib": 2573,
+        "vm_rss_kib": 278568,
+        "vm_hwm_kib": 339640
+      },
+      "raw_rows_p50": 6300.0,
+      "candidates_p50": 928.0
+    },
+    {
+      "engine": "ncnn800",
+      "target_px": 800,
+      "threads": 4,
+      "thermal_levels": [
+        0
+      ],
+      "image": "image_2",
+      "image_wh": [
+        1024,
+        1024
+      ],
+      "single_load_ms": 37.329687,
+      "latency_ms": {
+        "pre_ms": {
+          "p50": 1.2010155,
+          "p95": 3.715156,
+          "mean": 1.5675469,
+          "std": 0.9455359592444018
+        },
+        "forward_ms": {
+          "p50": 96.774011,
+          "p95": 114.805833,
+          "mean": 103.1886392,
+          "std": 9.548847160057392
+        },
+        "post_ms": {
+          "p50": 0.056015499999999996,
+          "p95": 0.066249,
+          "mean": 0.0592358,
+          "std": 0.005486643936210789
+        },
+        "wall_ms": {
+          "p50": 99.723828,
+          "p95": 116.548333,
+          "mean": 105.0362724,
+          "std": 9.725460332764184
+        },
+        "jni_output_ms": {
+          "p50": 0.0884375,
+          "p95": 0.113438,
+          "mean": 0.09536116666666666,
+          "std": 0.011728828777354787
+        },
+        "unattributed_ms": {
+          "p50": 0.0080215,
+          "p95": 1.114895,
+          "mean": 0.1254893333333333,
+          "std": 0.3287314736400216
+        }
+      },
+      "detections_min_max": [
+        66,
+        66
+      ],
+      "live_memory_kib": {
+        "total_pss_kib": 201316,
+        "native_heap_pss_kib": 160645,
+        "dalvik_heap_pss_kib": 2024,
+        "vm_rss_kib": 320884,
+        "vm_hwm_kib": 335368
+      }
+    },
+    {
+      "engine": "ssd",
+      "target_px": 300,
+      "threads": 4,
+      "thermal_levels": [
+        0
+      ],
+      "image": "image_3",
+      "image_wh": [
+        3159,
+        3159
+      ],
+      "single_load_ms": 15.082032,
+      "latency_ms": {
+        "pre_ms": {
+          "p50": 6.2428905,
+          "p95": 6.284688,
+          "mean": 6.238706633333334,
+          "std": 0.032058994666065994
+        },
+        "forward_ms": {
+          "p50": 29.4124475,
+          "p95": 29.644948,
+          "mean": 29.455171866666667,
+          "std": 0.10737750823235051
+        },
+        "post_ms": {
+          "p50": 0.092578,
+          "p95": 0.097031,
+          "mean": 0.09306936666666667,
+          "std": 0.0021497854501343143
+        },
+        "wall_ms": {
+          "p50": 35.7535675,
+          "p95": 36.030781,
+          "mean": 35.786947866666665,
+          "std": 0.11863026870265561
+        }
+      },
+      "detections_min_max": [
+        56,
+        56
+      ],
+      "live_memory_kib": {
+        "total_pss_kib": 206432,
+        "native_heap_pss_kib": 94650,
+        "dalvik_heap_pss_kib": 51932,
+        "vm_rss_kib": 326312,
+        "vm_hwm_kib": 326312
+      },
+      "raw_rows_p50": 63.0,
+      "candidates_p50": 56.0
+    },
+    {
+      "engine": "yolov5",
+      "target_px": 320,
+      "threads": 1,
+      "thermal_levels": [
+        0
+      ],
+      "image": "image_3",
+      "image_wh": [
+        3159,
+        3159
+      ],
+      "single_load_ms": 34.64875,
+      "latency_ms": {
+        "pre_ms": {
+          "p50": 6.463307,
+          "p95": 11.547344,
+          "mean": 7.0327205,
+          "std": 1.3485645019857162
+        },
+        "forward_ms": {
+          "p50": 53.530573000000004,
+          "p95": 91.782135,
+          "mean": 58.74744963333333,
+          "std": 12.009579296709736
+        },
+        "post_ms": {
+          "p50": 3.7122395,
+          "p95": 5.440834,
+          "mean": 4.0946302333333335,
+          "std": 0.8107515613427471
+        },
+        "wall_ms": {
+          "p50": 63.710182,
+          "p95": 108.580417,
+          "mean": 69.87480036666666,
+          "std": 14.111765296228004
+        }
+      },
+      "detections_min_max": [
+        89,
+        89
+      ],
+      "live_memory_kib": {
+        "total_pss_kib": 185064,
+        "native_heap_pss_kib": 128766,
+        "dalvik_heap_pss_kib": 4653,
+        "vm_rss_kib": 307396,
+        "vm_hwm_kib": 365872
+      },
+      "raw_rows_p50": 6300.0,
+      "candidates_p50": 850.0
+    },
+    {
+      "engine": "yolov5",
+      "target_px": 320,
+      "threads": 4,
+      "thermal_levels": [
+        0
+      ],
+      "image": "image_3",
+      "image_wh": [
+        3159,
+        3159
+      ],
+      "single_load_ms": 32.787917,
+      "latency_ms": {
+        "pre_ms": {
+          "p50": 6.47375,
+          "p95": 11.234844,
+          "mean": 7.016921933333333,
+          "std": 1.3223000420982487
+        },
+        "forward_ms": {
+          "p50": 53.5147135,
+          "p95": 106.097864,
+          "mean": 58.922833266666665,
+          "std": 13.537604890817073
+        },
+        "post_ms": {
+          "p50": 3.4158855,
+          "p95": 6.859688,
+          "mean": 3.8221423666666667,
+          "std": 0.949461296148523
+        },
+        "wall_ms": {
+          "p50": 63.489166999999995,
+          "p95": 124.615677,
+          "mean": 69.76189756666666,
+          "std": 15.77082719027651
+        }
+      },
+      "detections_min_max": [
+        89,
+        89
+      ],
+      "live_memory_kib": {
+        "total_pss_kib": 185469,
+        "native_heap_pss_kib": 128849,
+        "dalvik_heap_pss_kib": 4649,
+        "vm_rss_kib": 307748,
+        "vm_hwm_kib": 365440
+      },
+      "raw_rows_p50": 6300.0,
+      "candidates_p50": 850.0
+    },
+    {
+      "engine": "ncnn800",
+      "target_px": 800,
+      "threads": 4,
+      "thermal_levels": [
+        0
+      ],
+      "image": "image_3",
+      "image_wh": [
+        3159,
+        3159
+      ],
+      "single_load_ms": 26.050156,
+      "latency_ms": {
+        "pre_ms": {
+          "p50": 1.5652344999999999,
+          "p95": 2.031198,
+          "mean": 1.7917743666666666,
+          "std": 0.6049142796277424
+        },
+        "forward_ms": {
+          "p50": 100.4705985,
+          "p95": 115.179635,
+          "mean": 103.71839406666666,
+          "std": 9.697708337718812
+        },
+        "post_ms": {
+          "p50": 0.076198,
+          "p95": 0.091719,
+          "mean": 0.08112133333333334,
+          "std": 0.007959603821077134
+        },
+        "wall_ms": {
+          "p50": 102.2920835,
+          "p95": 117.863177,
+          "mean": 105.86800863333333,
+          "std": 10.069805908499022
+        },
+        "jni_output_ms": {
+          "p50": 0.1848435,
+          "p95": 0.232292,
+          "mean": 0.2004464,
+          "std": 0.02405657229087733
+        },
+        "unattributed_ms": {
+          "p50": 0.008203499999999999,
+          "p95": 0.144479,
+          "mean": 0.07627246666666668,
+          "std": 0.2822464045316009
+        }
+      },
+      "detections_min_max": [
+        147,
+        147
+      ],
+      "live_memory_kib": {
+        "total_pss_kib": 236125,
+        "native_heap_pss_kib": 195059,
+        "dalvik_heap_pss_kib": 2284,
+        "vm_rss_kib": 355444,
+        "vm_hwm_kib": 370744
+      }
+    }
+  ],
+  "repeated_loads": [
+    {
+      "engine": "ssd",
+      "target_px": 300,
+      "threads": 4,
+      "thermal_levels": [
+        0
+      ],
+      "load_ms": {
+        "p50": 4.335494499999999,
+        "p95": 5.282656,
+        "mean": 4.501572833333333,
+        "std": 0.42570226701818203
+      }
+    },
+    {
+      "engine": "yolov5",
+      "target_px": 320,
+      "threads": 1,
+      "thermal_levels": [
+        0
+      ],
+      "load_ms": {
+        "p50": 10.9134895,
+        "p95": 12.855572,
+        "mean": 11.1582257,
+        "std": 0.6996296320322115
+      }
+    },
+    {
+      "engine": "yolov5",
+      "target_px": 320,
+      "threads": 4,
+      "thermal_levels": [
+        0
+      ],
+      "load_ms": {
+        "p50": 10.980910999999999,
+        "p95": 12.473334,
+        "mean": 11.189376666666668,
+        "std": 0.5738475514610869
+      }
+    },
+    {
+      "engine": "ncnn800",
+      "target_px": 800,
+      "threads": 4,
+      "thermal_levels": [
+        0
+      ],
+      "load_ms": {
+        "p50": 11.836823,
+        "p95": 14.911458,
+        "mean": 11.6876233,
+        "std": 1.740275108552651
+      }
+    }
+  ]
+}

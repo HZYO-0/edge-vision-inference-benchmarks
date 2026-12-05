@@ -1,6 +1,6 @@
 # STB-Diastudio ONNX Runtime INT8 PTQ Trade-off Study
 
-在 **i7-14700KF（CPU 8 线程最优基线）** 上，对 STB-Diastudio 两个核心生产模型（**YOLOv8s-seg QR 检测器 47.4 MB** 与 **ConvNeXt V2-Tiny 多任务网络 121.2 MB**）开展系统性 INT8 静态/动态后训练量化（PTQ）权衡实验，完整复盘 **opset 兼容排障、敏感层数学根因定位、混合精度回退与硬件选型决策**。
+在 **i7-14700KF（CPU 8 线程最优基线）** 上，对 STB-Diastudio 两个核心生产模型（**YOLOv8s-seg QR 检测器 47.4 MB** 与 **ConvNeXt V2-Tiny 双任务网络 121.2 MB**）开展系统性 INT8 静态/动态后训练量化（PTQ）权衡实验，完整复盘 **opset 兼容排障、敏感层数学根因定位、混合精度回退与硬件选型决策**。
 
 ## 1. 实测对比汇总（CPU 8 线程，`inter_op=1`）
 
@@ -14,7 +14,7 @@
 | INT8 Static QDQ（Full, MinMax） | 12.35 MB | -73.9% | 80.85 ms | 1.49× | **0.00% (0/60)** | N/A | N/A | **0/15 (0.0%)** |
 | **INT8 Static QDQ（Head-FP32，排除 `/model.22/` 101 节点）** | **20.61 MB** | **-56.5%** | **107.02 ms** | **1.13×** | **100.00% (60/60)** | **0.9965** | **0.0010** | **14/15 (93.3%)** |
 
-### 1.2 BioNet T04（ConvNeXt V2-Tiny 多任务, `121.22 MB` FP32）
+### 1.2 BioNet T04（ConvNeXt V2-Tiny 双任务，`121.22 MB` FP32）
 - 校准集：50 个与评估集不重叠的真实 640×640 叶片 ROI 裁块
 - 评估集：4 张黄金图块（含 PyTorch 参考）+ 988×988 整叶（参考计数 `59`）+ 12 个独立叶片裁块
 
